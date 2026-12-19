@@ -1,0 +1,8 @@
+# Optional heavy dense-embedding dependencies for Sentence-Transformers + FAISS hybrid mode.
+# When installed (and downloadable), FORENSIQ automatically upgrades retrieval_mode from
+# 'hybrid_bm25_tfidf' (pure-NumPy TF-IDF + BM25 RRF) to 'hybrid_st_faiss_bm25'.
+#
+# Note: On machines with strict Windows Application Control policies, some compiled Cython
+# extensions (e.g., scikit-learn / PyWavelets) may be blocked; FORENSIQ runs without them.
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0

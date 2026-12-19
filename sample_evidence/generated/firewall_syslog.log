@@ -1,0 +1,5 @@
+2026-11-14T22:15:10Z INFO FW-EDGE-01 src=10.20.4.18 host=WKSTN-FIN-04 user=marcus.vance@meridian.local msg=Authenticated Kerberos session opened
+2026-11-14T22:19:10Z WARN FW-EDGE-01 src=10.20.4.18 dst=10.20.1.20 host=WKSTN-FIN-04 msg=Large SMB read from FIN-SRV-01 Mergers folder
+2026-11-14T22:28:09Z ALERT FW-EDGE-01 src=10.20.4.18 dst=185.220.101.45 domain=filesync-drop.cloud port=443 msg=High outbound TLS burst detected (2.4 GB total)
+2026-11-14T22:45:01Z CRITICAL SIEM-01 rule=EXFIL-09 user=marcus.vance@meridian.local host=WKSTN-FIN-04 dst=185.220.101.45 msg=Triggered exfiltration alert for Q4_Mergers_Backup.7z
+2026-11-14T23:02:11Z WARN VPN-01 src=198.51.100.77 user=david.chen@meridian.local msg=MFA challenge rejected; login blocked

@@ -1,0 +1,7 @@
+timestamp,src_ip,dst_ip,dst_domain,port,bytes_mb,user,action,host
+2026-11-14T16:10:02Z,10.20.4.18,142.250.190.46,workspace.google.com,443,12.4,marcus.vance@meridian.local,ALLOW,WKSTN-FIN-04
+2026-11-14T17:45:19Z,10.20.4.22,52.96.166.130,outlook.office365.com,443,4.8,david.chen@meridian.local,ALLOW,WKSTN-FIN-09
+2026-11-14T22:28:11Z,10.20.4.18,185.220.101.45,filesync-drop.cloud,443,820.5,marcus.vance@meridian.local,EXFIL_UPLOAD,WKSTN-FIN-04
+2026-11-14T22:34:47Z,10.20.4.18,185.220.101.45,filesync-drop.cloud,443,910.2,marcus.vance@meridian.local,EXFIL_UPLOAD,WKSTN-FIN-04
+2026-11-14T22:41:22Z,10.20.4.18,185.220.101.45,filesync-drop.cloud,443,670.1,marcus.vance@meridian.local,EXFIL_UPLOAD,WKSTN-FIN-04
+2026-11-14T23:02:11Z,198.51.100.77,10.20.1.5,vpn.meridian.local,443,0.2,david.chen@meridian.local,BLOCKED_MFA,SRV-VPN-01

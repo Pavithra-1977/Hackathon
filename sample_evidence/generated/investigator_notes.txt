@@ -1,0 +1,8 @@
+FORENSIQ Field Notes — Case FRQ-2026-001
+Lead Investigator: Elena Rostova (elena.rostova@meridian.local)
+
+Summary: Evidence links Marcus Vance (marcus.vance@meridian.local) and workstation WKSTN-FIN-04 to an unauthorized 2.4 GB transfer to 185.220.101.45 (filesync-drop.cloud) on 2026-11-14.
+
+Note on alternate IP: Security vendor threat feed briefly flagged 203.0.113.55 as a possible staging relay for Marcus Vance, requiring secondary verification against ISP logs.
+
+Two copies of the workstation screenshot were recovered — one original PNG and one resized JPEG sent via internal chat — plus a backup copy of firewall_syslog.log.

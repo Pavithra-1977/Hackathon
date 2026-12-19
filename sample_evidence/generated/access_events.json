@@ -1,0 +1,56 @@
+{
+  "source_system": "Meridian Physical & IAM Audit Export",
+  "exported_at": "2026-11-15T08:15:00Z",
+  "events": [
+    {
+      "event_id": "EVT-1001",
+      "timestamp": "2026-11-14T17:58:03Z",
+      "actor": "Marcus Vance",
+      "email": "marcus.vance@meridian.local",
+      "event_type": "BADGE_EXIT",
+      "location": "Main Lobby Turnstile",
+      "device": "BADGE-4412",
+      "details": "Normal evening departure recorded at main lobby."
+    },
+    {
+      "event_id": "EVT-1002",
+      "timestamp": "2026-11-14T22:14:29Z",
+      "actor": "Marcus Vance",
+      "email": "marcus.vance@meridian.local",
+      "event_type": "BADGE_ENTRY",
+      "location": "Server Room Door B",
+      "device": "BADGE-4412",
+      "details": "After-hours badge access granted to Marcus Vance at Server Room Door B."
+    },
+    {
+      "event_id": "EVT-1003",
+      "timestamp": "2026-11-14T22:18:05Z",
+      "actor": "Marcus Vance",
+      "email": "marcus.vance@meridian.local",
+      "event_type": "USB_MOUNTED",
+      "host": "WKSTN-FIN-04",
+      "device": "USB-9942-XK",
+      "details": "Removable storage device USB-9942-XK connected and mounted on WKSTN-FIN-04."
+    },
+    {
+      "event_id": "EVT-1004",
+      "timestamp": "2026-11-14T22:45:00Z",
+      "actor": "Marcus Vance",
+      "email": "marcus.vance@meridian.local",
+      "event_type": "SIEM_ALERT",
+      "host": "WKSTN-FIN-04",
+      "destination_ip": "185.220.101.45",
+      "details": "Critical DLP alert: 2.4 GB archive Q4_Mergers_Backup.7z uploaded to filesync-drop.cloud."
+    },
+    {
+      "event_id": "EVT-1005",
+      "timestamp": "2026-11-14T22:52:41Z",
+      "actor": "Marcus Vance",
+      "email": "marcus.vance@meridian.local",
+      "event_type": "BADGE_EXIT",
+      "location": "Side Garage Door",
+      "device": "BADGE-4412",
+      "details": "Marcus Vance exited building via Side Garage Door."
+    }
+  ]
+}
