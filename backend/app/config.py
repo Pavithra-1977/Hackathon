@@ -2,7 +2,8 @@ from pathlib import Path
 import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-STORAGE_DIR = Path(os.getenv("FORENSIQ_STORAGE_DIR", str(BASE_DIR / "storage")))
+_DEFAULT_STORAGE = Path("/tmp/forensiq_storage") if os.getenv("VERCEL") else (BASE_DIR / "storage")
+STORAGE_DIR = Path(os.getenv("FORENSIQ_STORAGE_DIR", str(_DEFAULT_STORAGE)))
 VAULT_DIR = STORAGE_DIR / "vault"
 INDEX_DIR = STORAGE_DIR / "indices"
 DB_PATH = Path(os.getenv("FORENSIQ_DB_PATH", str(STORAGE_DIR / "forensiq.db")))
