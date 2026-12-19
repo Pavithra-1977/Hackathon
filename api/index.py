@@ -13,23 +13,20 @@ try:
 
     init_db()
 except Exception as _boot_exc:
-    _boot_tb = traceback.format_exc()
+    from fastapi import FastAPI
+    from fastapi.responses import JSONResponse
 
-    async def app(scope, receive, send):  # type: ignore[no-redef]
-        if scope["type"] != "http":
-            return
-        body = json.dumps(
-            {
+    _boot_detail = str(_boot_exc)
+    _boot_tb = traceback.format_exc()
+    app = FastAPI()
+
+    @app.api_route("/{full_path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
+    async def _boot_error(full_path: str):
+        return JSONResponse(
+            status_code=500,
+            content={
                 "error": "FORENSIQ serverless bootstrap failed",
-                "detail": str(_boot_exc),
+                "detail": _boot_detail,
                 "traceback": _boot_tb,
-            }
-        ).encode("utf-8")
-        await send(
-            {
-                "type": "http.response.start",
-                "status": 500,
-                "headers": [(b"content-type", b"application/json")],
-            }
+            },
         )
-        await send({"type": "http.response.body", "body": body})
