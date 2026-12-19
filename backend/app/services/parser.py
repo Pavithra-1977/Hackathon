@@ -532,7 +532,7 @@ def _safe_exif_value(val: Any) -> str | int | float | None:
 
 def _parse_image(path: Path, original_filename: str) -> ParseResult:
     from PIL import Image, ExifTags
-    import imagehash
+    from app.services.imghash import compute_ahash_hex, compute_dhash_hex, compute_phash_hex
 
     with Image.open(str(path)) as img:
         width, height = img.size
@@ -540,10 +540,9 @@ def _parse_image(path: Path, original_filename: str) -> ParseResult:
         mode = img.mode
 
         # Compute perceptual hashes on RGB representation
-        rgb = img.convert("RGB")
-        phash_val = str(imagehash.phash(rgb))
-        dhash_val = str(imagehash.dhash(rgb))
-        ahash_val = str(imagehash.average_hash(rgb))
+        phash_val = compute_phash_hex(img)
+        dhash_val = compute_dhash_hex(img)
+        ahash_val = compute_ahash_hex(img)
 
         exif_data: dict[str, Any] = {}
         try:

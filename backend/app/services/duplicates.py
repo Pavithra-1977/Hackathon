@@ -1,9 +1,8 @@
 import uuid
 from typing import Any
 
-import imagehash
-
 from app.config import PHASH_NEAR_DUPLICATE_THRESHOLD
+from app.services.imghash import hamming_distance_hex
 from app.services.preservation import log_custody, utc_now_iso
 
 
@@ -77,16 +76,13 @@ def detect_duplicates_for_case(
     img_rows = [r for r in rows if r["file_type"] == "image" and r["phash"]]
     for i in range(len(img_rows)):
         a = img_rows[i]
-        ph_a = imagehash.hex_to_hash(a["phash"])
-        dh_a = imagehash.hex_to_hash(a["dhash"]) if a["dhash"] else None
         for j in range(i + 1, len(img_rows)):
             b = img_rows[j]
             if a["sha256_hash"] == b["sha256_hash"]:
                 # Already recorded as exact duplicate
                 continue
-            ph_b = imagehash.hex_to_hash(b["phash"])
-            p_dist = int(ph_a - ph_b)
-            d_dist = int(dh_a - imagehash.hex_to_hash(b["dhash"])) if (dh_a and b["dhash"]) else None
+            p_dist = hamming_distance_hex(a["phash"], b["phash"])
+            d_dist = hamming_distance_hex(a["dhash"], b["dhash"]) if (a["dhash"] and b["dhash"]) else None
 
             if p_dist <= phash_threshold:
                 # 64-bit hash similarity
