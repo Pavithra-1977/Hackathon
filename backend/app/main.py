@@ -12,6 +12,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import init_db
+from app.demo import is_temporary_storage
 from app.routers import analysis, cases, duplicates, evidence, integrity, query
 
 
@@ -54,4 +55,8 @@ app.include_router(analysis.router)
 
 @app.get("/api/health")
 def health_check() -> dict[str, str]:
-    return {"status": "ok", "service": "FORENSIQ API"}
+    return {
+        "status": "ok",
+        "service": "FORENSIQ API",
+        "storage": "temporary" if is_temporary_storage() else "persistent",
+    }

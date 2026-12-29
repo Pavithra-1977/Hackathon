@@ -51,6 +51,7 @@ export default function App() {
   const [activeCaseId, setActiveCaseId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
   const [apiOnline, setApiOnline] = useState<boolean | null>(null);
+  const [temporaryStorage, setTemporaryStorage] = useState(false);
   const [loadingCases, setLoadingCases] = useState(true);
   const [refreshTick, setRefreshTick] = useState(0);
 
@@ -74,7 +75,10 @@ export default function App() {
   useEffect(() => {
     api
       .health()
-      .then(() => setApiOnline(true))
+      .then((h) => {
+        setApiOnline(true);
+        setTemporaryStorage(h.storage === 'temporary');
+      })
       .catch(() => setApiOnline(false));
     loadCases();
   }, [loadCases]);
@@ -192,6 +196,11 @@ export default function App() {
           {apiOnline === false && (
             <div className="alert alert-danger" style={{ marginBottom: 18 }}>
               Cannot reach the FORENSIQ FastAPI backend at <span className="mono">/api</span>. Make sure the backend server is running on port 8000.
+            </div>
+          )}
+          {temporaryStorage && (
+            <div className="alert alert-info" style={{ marginBottom: 18 }}>
+              Online demo with synthetic evidence. Explore the sample case freely. New cases and uploads are visible to other visitors and may disappear at any time, so please do not upload real evidence.
             </div>
           )}
 

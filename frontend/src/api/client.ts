@@ -38,7 +38,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => request<{ status: string; service: string }>('/health'),
+  health: () => request<{ status: string; service: string; storage?: string }>('/health'),
 
   listCases: () => request<CaseItem[]>('/cases'),
   createCase: (payload: {
